@@ -44,7 +44,7 @@ def _find_neighbor_neighbor_interactions(
 
     '''
     preprocess.add_mait_info_to_adata_obs(adata) # for annotation of overlaps
-    is_mait = adata.obs['is_invariant']
+    is_mait = adata.obs['is_invariant'].to_numpy()
 
     num_clones = len(nbrs_gex)
 
@@ -137,7 +137,7 @@ def _find_neighbor_cluster_interactions(
 
     '''
     preprocess.add_mait_info_to_adata_obs(adata) # for annotation of overlaps
-    is_mait = adata.obs['is_invariant']
+    is_mait = adata.obs['is_invariant'].to_numpy()
 
     num_clones = len(nbrs)
 
@@ -884,7 +884,7 @@ def gex_nbrhood_rank_tcr_scores(
 
     tcrs = preprocess.retrieve_tcrs_from_adata(adata)
     preprocess.add_mait_info_to_adata_obs(adata)
-    is_mait = adata.obs['is_invariant']
+    is_mait = adata.obs['is_invariant'].to_numpy()
     clusters_gex = np.array(adata.obs['clusters_gex'])
     clusters_tcr = np.array(adata.obs['clusters_tcr'])
 
@@ -1071,7 +1071,7 @@ def tcr_nbrhood_rank_genes_fast(
     clusters_tcr = np.array(adata.obs['clusters_tcr'])
     tcrs = preprocess.retrieve_tcrs_from_adata(adata)
     preprocess.add_mait_info_to_adata_obs(adata)
-    is_mait = adata.obs['is_invariant']
+    is_mait = adata.obs['is_invariant'].to_numpy()
     organism = adata.uns['organism']
     ## done unpacking ###############################
 
