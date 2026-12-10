@@ -1098,7 +1098,9 @@ def find_hotspot_nbrhoods(
             # same umap as feature nbr-type
             xy = adata.obsm['X_{}_2d'.format(tag)]
             vmax = np.sqrt(-1*np.log10(1e-5))
-            colors = np.array(colors)
+            print('Spot 1')
+            print(colors.index)
+            print(reorder)
             plt.scatter(xy[reorder,0], xy[reorder,1], c=colors[reorder],
                         vmin=0, vmax=vmax)
             plt.xticks([],[])
@@ -1208,7 +1210,10 @@ def make_batch_bias_plots(
         xy = adata.obsm['X_{}_2d'.format(tag)] # same umap as feature nbr-type
         vmax = np.sqrt(-1*np.log10(max_color_pvalue))
         #vmax = np.sqrt(-1*np.log10(1e-5))
-        colors = np.array(colors)
+
+        print('Spot 2')
+        print(colors.index)
+        print(reorder)
         plt.scatter( xy[reorder,0], xy[reorder,1], c=colors[reorder],
                      vmin=0, vmax=vmax)
         plt.colorbar()
@@ -1364,7 +1369,9 @@ def analyze_proteins(
             else:
                 reorder = np.arange(num_clones)
 
-            colors = np.array(colors)
+            print('Spot 3')
+            print(colors.index)
+            print(reorder)
             plt.scatter(xy[reorder,0], xy[reorder,1], s=5, c=colors[reorder], cmap=cmap)
             plt.xticks([],[])
             plt.yticks([],[])
@@ -1480,7 +1487,9 @@ def analyze_special_genes(
         else:
             reorder = np.arange(num_clones)
 
-        colors = np.array(colors)
+        print('Spot 4')
+        print(colors.index)
+        print(reorder)
         plt.scatter(xy[reorder,0], xy[reorder,1], s=5, c=colors[reorder], cmap=cmap)
         plt.xticks([],[])
         plt.yticks([],[])
@@ -1619,7 +1628,10 @@ def analyze_CD4_CD8(
                 colors = all_gex[color]
                 cmap = 'viridis'
                 reorder = np.argsort(colors)
-            colors = np.array(colors)
+
+            print('Spot 5')
+            print(colors.index)
+            print(reorder)
             plt.scatter(xy[reorder,0], xy[reorder,1], s=5, c=colors[reorder], cmap=cmap)
             plt.colorbar()
             plt.title(color)
@@ -2627,7 +2639,10 @@ def create_conga_hits_adata(
         else:
             colors = adata.raw.X[:,adata.raw.var_names.get_loc(gene)].toarray()[:,0]
         reorder = np.argsort(colors)
-        colors = np.array(colors)
+
+        print('Spot 6')
+        print(colors.index)
+        print(reorder)
         plt.scatter(xy[reorder,0], xy[reorder,1], c=colors[reorder], s=5)
         plt.title(gene)
         plt.xticks([],[])

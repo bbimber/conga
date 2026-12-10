@@ -979,6 +979,9 @@ or arguments to the conga.plotting.make_logo_plots function.
                 colors = np.array(X_igex[:,index])
                 reorder = np.argsort(colors)
                 vmax = max(1.0, np.max(colors))
+                print('Spot P-1')
+                print(colors.index)
+                print(reorder)
                 plt.scatter( X_gex_2d[:,0][reorder], X_gex_2d[:,1][reorder], s=small_markersize, c=colors[reorder],
                              cmap='Reds', vmin=0, vmax=vmax )
                 plt.xticks([],[])
@@ -3220,7 +3223,10 @@ def make_tcr_clumping_plots(
         xy = adata.obsm['X_{}_2d'.format(tag)] # same umap as feature nbr-type
         vmax = np.sqrt(-1*np.log10(max_color_pvalue))
         #vmax = np.sqrt(-1*np.log10(1e-5))
-        colors = np.array(colors)
+
+        print('Spot P-2')
+        print(colors.index)
+        print(reorder)
         plt.scatter( xy[reorder,0], xy[reorder,1], c=colors[reorder],
                      vmin=0, vmax=vmax)
         plt.colorbar()
@@ -3460,6 +3466,9 @@ def make_batch_colored_umaps(
             plt.subplot(nrows, ncols, plotno)
             colors = np.array([cmap_colors[x%len(cmap_colors)]
                                for x in batches])
+            print('Spot P-3')
+            print(colors.index)
+            print(reorder)
             plt.scatter(xy[reorder,0], xy[reorder,1], c=colors[reorder],
                         s=5)
             unique_batches = sorted(set(batches))
