@@ -1098,6 +1098,7 @@ def find_hotspot_nbrhoods(
             # same umap as feature nbr-type
             xy = adata.obsm['X_{}_2d'.format(tag)]
             vmax = np.sqrt(-1*np.log10(1e-5))
+            colors = np.array(colors)
             plt.scatter(xy[reorder,0], xy[reorder,1], c=colors[reorder],
                         vmin=0, vmax=vmax)
             plt.xticks([],[])
@@ -1207,6 +1208,7 @@ def make_batch_bias_plots(
         xy = adata.obsm['X_{}_2d'.format(tag)] # same umap as feature nbr-type
         vmax = np.sqrt(-1*np.log10(max_color_pvalue))
         #vmax = np.sqrt(-1*np.log10(1e-5))
+        colors = np.array(colors)
         plt.scatter( xy[reorder,0], xy[reorder,1], c=colors[reorder],
                      vmin=0, vmax=vmax)
         plt.colorbar()
