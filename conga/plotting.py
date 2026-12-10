@@ -976,7 +976,7 @@ or arguments to the conga.plotting.make_logo_plots function.
                 left = (margin+ig*header2_height)/fig_width # make these plots square, so height=width
                 width = header2_height/fig_width
                 plt.axes( [left,bottom,width,height] )
-                colors = X_igex[:,index]
+                colors = np.array(X_igex[:,index])
                 reorder = np.argsort(colors)
                 vmax = max(1.0, np.max(colors))
                 plt.scatter( X_gex_2d[:,0][reorder], X_gex_2d[:,1][reorder], s=small_markersize, c=colors[reorder],
