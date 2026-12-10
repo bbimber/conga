@@ -1437,7 +1437,7 @@ def analyze_special_genes(
             colors = np.min(colors, axis=1)
             all_nbr_avg_colors[colortag] = colors # already averaged...
         elif colortag == 'clusters':
-            colors = adata.obs[obs_tag_clusters]
+            colors = adata.obs[obs_tag_clusters].to_numpy()
             cmap = 'tab20'
             title = f'clusters ({np.max(colors)+1})'
             sort_order = False
